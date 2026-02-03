@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard · IceInPiece{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
+  <h1 class="h4 m-0">Admin Dashboard</h1>
+  <div class="d-flex gap-2">
+    <a class="btn btn-sm btn-outline-secondary" href="{% url 'admin_products' %}">Products</a>
+    <a class="btn btn-sm btn-outline-secondary" href="{% url 'admin_sales' %}">Sales</a>
+    <a class="btn btn-sm btn-outline-secondary" href="{% url 'admin_stock_history' %}">Stock History</a>
+    <a class="btn btn-sm btn-outline-secondary" href="{% url 'admin_staff_activity' %}">Staff Activity</a>
+    <a class="btn btn-sm btn-outline-secondary" href="{% url 'admin:core_user_add' %}">Add Staff</a>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-12 col-md-6 col-lg-3">
+    <div class="card">
+      <div class="card-body">
+        <div class="text-muted small">Daily revenue</div>
+        <div class="h4 m-0">₹ {{ daily_revenue }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 col-md-6 col-lg-3">
+    <div class="card">
+      <div class="card-body">
+        <div class="text-muted small">Monthly revenue</div>
+        <div class="h4 m-0">₹ {{ monthly_revenue }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 col-md-6 col-lg-3">
+    <div class="card">
+      <div class="card-body">
+        <div class="text-muted small">Total expenses (stock adds)</div>
+        <div class="h4 m-0">₹ {{ total_expenses }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 col-md-6 col-lg-3">
+    <div class="card">
+      <div class="card-body">
+        <div class="text-muted small">Profit / Loss</div>
+        <div class="h4 m-0">₹ {{ profit_loss }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card mt-3">
+  <div class="card-body">
+    <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+      <div>
+        <div class="fw-semibold">Quick actions</div>
+        <div class="text-muted small">Manage products and stock using the links above, or add stock quickly.</div>
+      </div>
+      <a class="btn btn-brand" href="{% url 'stock_add' %}">Add Stock</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

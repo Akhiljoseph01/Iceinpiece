@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block title %}Products · IceInPiece{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
+  <h1 class="h4 m-0">Products</h1>
+  <a class="btn btn-outline-secondary" href="{% url 'admin_dashboard' %}">Back</a>
+</div>
+
+<div class="card mb-3">
+  <div class="card-body">
+    <h2 class="h6">Add Item</h2>
+    <form method="post" enctype="multipart/form-data" class="row g-2 align-items-end">
+      {% csrf_token %}
+      <div class="col-12 col-md-4">
+        <label class="form-label">Name</label>
+        {{ form.name }}
+        {% if form.name.errors %}<div class="text-danger small">{{ form.name.errors|striptags }}</div>{% endif %}
+      </div>
+      <div class="col-6 col-md-2">
+        <label class="form-label">Type</label>
+        {{ form.kind }}
+        {% if form.kind.errors %}<div class="text-danger small">{{ form.kind.errors|striptags }}</div>{% endif %}
+      </div>
+      <div class="col-6 col-md-2">
+        <label class="form-label">Rate</label>
+        {{ form.selling_price }}
+        {% if form.selling_price.errors %}<div class="text-danger small">{{ form.selling_price.errors|striptags }}</div>{% endif %}
+      </div>
+      <div class="col-12 col-md-3">
+        <label class="form-label">Image</label>
+        {{ form.image }}
+        {% if form.image.errors %}<div class="text-danger small">{{ form.image.errors|striptags }}</div>{% endif %}
+      </div>
+      <div class="col-12 col-md-1 d-grid">
+        <button type="submit" class="btn btn-brand">Add</button>
+      </div>
+    </form>
+  </div>
+  {% if form.non_field_errors %}
+    <div class="card-footer text-danger small">{{ form.non_field_errors|striptags }}</div>
+  {% endif %}
+  </div>
+
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-striped table-hover m-0">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th class="text-end">Cost</th>
+          <th class="text-end">Selling</th>
+          <th class="text-end">Stock</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in products %}
+          <tr>
+            <td class="fw-semibold">{{ p.name }}</td>
+            <td>{% if p.kind == 'ADDON' %}Add-on{% else %}Product{% endif %}</td>
+            <td class="text-end">₹ {{ p.cost_price }}</td>
+            <td class="text-end">₹ {{ p.selling_price }}</td>
+            <td class="text-end">{{ p.stock_quantity }}</td>
+            <td>{% if p.is_active %}Active{% else %}Inactive{% endif %}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<p class="text-muted small mt-2">To add/edit products quickly, use Django Admin: <code>/admin/</code></p>
+{% endblock %}
